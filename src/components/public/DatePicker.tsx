@@ -21,7 +21,7 @@ type Props = {
   onSelect: (d: Date) => void
   businessHours: BusinessHour[]
   blockedDates: BlockedDate[]
-  timeZone?: string
+  timeZone: string
 }
 
 const weekdayShort = ['S', 'M', 'T', 'W', 'T', 'F', 'S']

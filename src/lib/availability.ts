@@ -67,6 +67,8 @@ export function generateAvailableSlots(params: {
   blockedDates: BlockedDate[]
   appointments: BookedSlot[]
   settings: BusinessSettings | null
+  /** The business time zone (see resolveTimeZone). */
+  timeZone: string
   now?: Date
 }): TimeSlot[] {
   const {
@@ -76,7 +78,8 @@ export function generateAvailableSlots(params: {
     blockedDates,
     appointments,
     settings,
-    now = businessNow(settings?.time_zone)
+    timeZone,
+    now = businessNow(timeZone)
   } = params
 
   if (!service) return []

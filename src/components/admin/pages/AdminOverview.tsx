@@ -15,6 +15,7 @@ import type { Appointment, Service } from '../../../lib/types'
 import { formatTimeLabel } from '../../../lib/availability'
 import PageHeader from '../PageHeader'
 import StatusBadge from '../StatusBadge'
+import { useBusinessToday } from '../../../hooks/useBusinessToday'
 
 type StatCard = {
   label: string
@@ -49,8 +50,7 @@ export default function AdminOverview() {
     load()
   }, [])
 
-  const today = useMemo(() => new Date(), [])
-  const todayYMD = format(today, 'yyyy-MM-dd')
+  const todayYMD = useBusinessToday()
 
   const stats = useMemo<StatCard[]>(() => {
     const upcoming = appointments.filter(
