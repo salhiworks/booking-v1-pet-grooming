@@ -24,6 +24,9 @@ export type Appointment = {
   created_at: string
 }
 
+// Busy time returned by get_booked_slots (pending and confirmed bookings only).
+export type BookedSlot = Pick<Appointment, 'appointment_date' | 'start_time' | 'end_time'>
+
 export type BusinessHour = {
   id: string
   weekday: number // 0..6
@@ -47,6 +50,7 @@ export type BusinessSettings = {
   business_address: string
   slot_interval_minutes: number
   booking_notice_hours: number
+  time_zone?: string
   created_at: string
 }
 

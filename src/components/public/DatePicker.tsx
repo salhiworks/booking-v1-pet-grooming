@@ -12,6 +12,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useMemo } from 'react'
 import type { BlockedDate, BusinessHour } from '../../lib/types'
 import { dateToYMD } from '../../lib/availability'
+import { businessNow } from '../../lib/businessTime'
 
 type Props = {
   month: Date
@@ -20,6 +21,7 @@ type Props = {
   onSelect: (d: Date) => void
   businessHours: BusinessHour[]
   blockedDates: BlockedDate[]
+  timeZone?: string
 }
 
 const weekdayShort = ['S', 'M', 'T', 'W', 'T', 'F', 'S']
@@ -30,9 +32,10 @@ export default function DatePicker({
   onMonthChange,
   onSelect,
   businessHours,
-  blockedDates
+  blockedDates,
+  timeZone
 }: Props) {
-  const today = startOfDay(new Date())
+  const today = startOfDay(businessNow(timeZone))
 
   const days = useMemo(() => {
     const monthStart = startOfMonth(month)

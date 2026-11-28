@@ -79,6 +79,7 @@ export default function AdminAppointments() {
 
   async function updateStatus(id: string, status: AppointmentStatus) {
     const prev = appointments
+    const prevSelected = selected
     setAppointments((list) =>
       list.map((a) => (a.id === id ? { ...a, status } : a))
     )
@@ -89,7 +90,12 @@ export default function AdminAppointments() {
       .eq('id', id)
     if (error) {
       setAppointments(prev)
-      alert('Failed to update status. Please try again.')
+      setSelected(prevSelected)
+      alert(
+        error.code === '23P01'
+          ? 'This time overlaps another booking.'
+          : 'Failed to update status. Please try again.'
+      )
     }
   }
 

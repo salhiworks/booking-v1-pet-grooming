@@ -8,13 +8,14 @@ import {
   set
 } from 'date-fns'
 import type {
-  Appointment,
   BlockedDate,
+  BookedSlot,
   BusinessHour,
   BusinessSettings,
   Service,
   TimeSlot
 } from './types'
+import { businessNow } from './businessTime'
 
 export const WEEKDAY_LABELS = [
   'Sunday',
@@ -57,14 +58,14 @@ export function timeToHMS(date: Date): string {
 /**
  * Generate available time slots for a given date and selected service.
  * Honors business_hours, blocked_dates, booking_notice_hours, slot_interval_minutes,
- * service duration, and existing non-cancelled appointments.
+ * service duration, and busy times (pending/confirmed bookings).
  */
 export function generateAvailableSlots(params: {
   date: Date
   service: Service
   businessHours: BusinessHour[]
   blockedDates: BlockedDate[]
-  appointments: Appointment[]
+  appointments: BookedSlot[]
   settings: BusinessSettings | null
   now?: Date
 }): TimeSlot[] {
@@ -75,7 +76,7 @@ export function generateAvailableSlots(params: {
     blockedDates,
     appointments,
     settings,
-    now = new Date()
+    now = businessNow(settings?.time_zone)
   } = params
 
   if (!service) return []
@@ -98,7 +99,7 @@ export function generateAvailableSlots(params: {
   const minStart = addMinutes(now, noticeHours * 60)
 
   const dayAppointments = appointments.filter(
-    (a) => a.appointment_date === dateYMD && a.status !== 'cancelled'
+    (a) => a.appointment_date === dateYMD
   )
 
   const slots: TimeSlot[] = []

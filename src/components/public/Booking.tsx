@@ -14,8 +14,8 @@ import {
   User
 } from 'lucide-react'
 import type {
-  Appointment,
   BlockedDate,
+  BookedSlot,
   BusinessHour,
   BusinessSettings,
   Service,
@@ -65,7 +65,8 @@ export default function Booking({
   const [month, setMonth] = useState<Date>(new Date())
   const [selectedDate, setSelectedDate] = useState<Date | null>(null)
   const [selectedSlot, setSelectedSlot] = useState<TimeSlot | null>(null)
-  const [appointments, setAppointments] = useState<Appointment[]>([])
+  const [appointments, setAppointments] = useState<BookedSlot[]>([])
+  const [slotsVersion, setSlotsVersion] = useState(0)
   const [loadingSlots, setLoadingSlots] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -98,7 +99,7 @@ export default function Booking({
     }
   }, [initialService, onClearInitial])
 
-  // Load appointments for selected date (only date + times needed for overlap)
+  // Load busy times for the selected date (only date + times, never personal data)
   useEffect(() => {
     let cancel = false
     async function load() {
@@ -113,17 +114,15 @@ export default function Booking({
       setLoadingSlots(true)
       try {
         const ymd = dateToYMD(selectedDate)
-        const { data, error } = await supabase
-          .from('appointments')
-          .select('id, appointment_date, start_time, end_time, status, service_id, full_name, email, phone, notes, created_at')
-          .eq('appointment_date', ymd)
-          .neq('status', 'cancelled')
+        const { data, error } = await supabase.rpc('get_booked_slots', {
+          p_from: ymd,
+          p_to: ymd
+        })
         if (error) throw error
-        if (!cancel) setAppointments((data as Appointment[]) || [])
+        if (!cancel) setAppointments((data as BookedSlot[]) || [])
       } catch (e) {
-        // Public users may not be allowed to SELECT appointments depending on RLS.
-        // In that case we still allow booking attempts; insert will succeed and the
-        // DB can enforce constraints. We just won't pre-filter overlapping slots.
+        // Busy times are a convenience: the database still refuses overlaps.
+        console.warn('Could not load booked times', e)
         if (!cancel) setAppointments([])
       } finally {
         if (!cancel) setLoadingSlots(false)
@@ -133,7 +132,7 @@ export default function Booking({
     return () => {
       cancel = true
     }
-  }, [selectedDate])
+  }, [selectedDate, slotsVersion])
 
   const slots = useMemo<TimeSlot[]>(() => {
     if (!selectedDate || !selectedService) return []
@@ -207,7 +206,17 @@ export default function Booking({
         notes: form.notes.trim() || null
       })
 
-      if (error) throw error
+      if (error) {
+        if (error.code === '23P01') {
+          // Someone else just took this time: refresh busy times, back to time selection, keep the form.
+          setSelectedSlot(null)
+          setSlotsVersion((v) => v + 1)
+          setStep(2)
+          setError(error.message || 'That time was just booked. Please choose another time.')
+          return
+        }
+        throw error
+      }
 
       // Snapshot for success screen
       setConfirmed({
@@ -320,6 +329,8 @@ export default function Booking({
                   loadingSlots={loadingSlots}
                   businessHours={businessHours}
                   blockedDates={blockedDates}
+                  timeZone={settings?.time_zone}
+                  error={error}
                   onBack={() => goToStep(1)}
                   onContinue={() => goToStep(3)}
                 />
@@ -451,6 +462,8 @@ function StepDateTime({
   loadingSlots,
   businessHours,
   blockedDates,
+  timeZone,
+  error,
   onBack,
   onContinue
 }: {
@@ -465,6 +478,8 @@ function StepDateTime({
   loadingSlots: boolean
   businessHours: BusinessHour[]
   blockedDates: BlockedDate[]
+  timeZone?: string
+  error: string | null
   onBack: () => void
   onContinue: () => void
 }) {
@@ -488,6 +503,7 @@ function StepDateTime({
           onSelect={pickDate}
           businessHours={businessHours}
           blockedDates={blockedDates}
+          timeZone={timeZone}
         />
 
         <div className="rounded-2xl border border-cream-200 bg-white p-5 min-h-[300px] flex flex-col">
@@ -542,6 +558,12 @@ function StepDateTime({
           )}
         </div>
       </div>
+
+      {error && (
+        <div className="mt-5 rounded-xl bg-coral-50 border border-coral-200 text-coral-500 text-sm px-4 py-3">
+          {error}
+        </div>
+      )}
 
       <div className="mt-7 flex items-center justify-between">
         <button onClick={onBack} className="btn-ghost">
