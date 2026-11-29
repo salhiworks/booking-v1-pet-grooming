@@ -10,7 +10,8 @@ import { usePublicData } from '../hooks/usePublicData'
 import type { Service } from '../lib/types'
 
 export default function PublicSite() {
-  const { services, businessHours, blockedDates, settings, loading, error, refresh } = usePublicData()
+  const { services, businessHours, blockedDates, settings, loading, error, setupMissing, refresh } =
+    usePublicData()
   const studioName = settings?.business_name || 'Pawsome'
   const [initialService, setInitialService] = useState<Service | null>(null)
 
@@ -37,6 +38,7 @@ export default function PublicSite() {
           settings={settings}
           catalogLoading={loading}
           loadError={!!error}
+          setupMissing={setupMissing}
           onRetryLoad={refresh}
           initialService={initialService}
           onClearInitial={() => setInitialService(null)}

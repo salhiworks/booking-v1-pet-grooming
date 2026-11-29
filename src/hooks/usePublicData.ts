@@ -20,6 +20,8 @@ type PublicData = {
   settings: BusinessSettings | null
   loading: boolean
   error: string | null
+  /** The load failed because the tables do not exist yet (fresh database). */
+  setupMissing: boolean
   isDemo: boolean
   refresh: () => Promise<void>
 }
@@ -31,10 +33,12 @@ export function usePublicData(): PublicData {
   const [settings, setSettings] = useState<BusinessSettings | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  const [setupMissing, setSetupMissing] = useState(false)
 
   async function load() {
     setLoading(true)
     setError(null)
+    setSetupMissing(false)
 
     if (!isSupabaseConfigured) {
       // Demo mode — pre-populated so the website is fully explorable.
@@ -71,6 +75,8 @@ export function usePublicData(): PublicData {
       // eslint-disable-next-line no-console
       console.error('Failed to load public data', e)
       setError(e?.message || 'Unable to load data.')
+      // Table not found: the setup SQL has not been run on this database yet.
+      setSetupMissing(e?.code === 'PGRST205' || e?.code === '42P01')
     } finally {
       setLoading(false)
     }
@@ -87,6 +93,7 @@ export function usePublicData(): PublicData {
     settings,
     loading,
     error,
+    setupMissing,
     isDemo: !isSupabaseConfigured,
     refresh: load
   }

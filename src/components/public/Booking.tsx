@@ -42,6 +42,8 @@ type Props = {
   catalogLoading: boolean
   /** The services, hours, blocked dates or settings could not be loaded. */
   loadError: boolean
+  /** The load failed because the tables do not exist yet (fresh database). */
+  setupMissing: boolean
   onRetryLoad: () => void
   initialService: Service | null
   onClearInitial: () => void
@@ -59,7 +61,7 @@ type FormData = {
   notes: string
 }
 
-const STEP_LABELS = ['Service', 'Date & time', 'Your details', 'Confirmed']
+const STEP_LABELS = ['Service', 'Date & time', 'Your details', 'Requested']
 
 export default function Booking({
   services,
@@ -68,6 +70,7 @@ export default function Booking({
   settings,
   catalogLoading,
   loadError,
+  setupMissing,
   onRetryLoad,
   initialService,
   onClearInitial
@@ -277,7 +280,7 @@ export default function Booking({
           </h2>
           <p className="mt-5 text-ink-600 leading-relaxed">
             Pick the service, choose a time that works for you, and we'll take
-            care of the rest. You'll get a confirmation right away.
+            care of the rest. We'll confirm your request shortly.
           </p>
         </div>
 
@@ -326,7 +329,11 @@ export default function Booking({
           <div className="lg:col-span-8">
             <div className="card-lux p-6 lg:p-8 min-h-[480px]">
               {loadError ? (
-                <LoadErrorNotice onRetry={onRetryLoad} />
+                setupMissing ? (
+                  <SetupNotice title={SETUP_FRESH_TITLE} detail={SETUP_SQL_DETAIL} />
+                ) : (
+                  <LoadErrorNotice onRetry={onRetryLoad} />
+                )
               ) : (
               <>
               {step === 1 && (
@@ -400,13 +407,17 @@ export default function Booking({
 }
 
 /* -------------------- Setup and loading errors -------------------- */
+const SETUP_FRESH_TITLE = "Online booking isn't set up yet."
+const SETUP_UPDATE_TITLE = 'Online booking needs a database update.'
 const SETUP_SQL_DETAIL = 'Site owner: run the Full Setup SQL from the guide in the Supabase SQL Editor.'
+const SETUP_UPDATE_DETAIL =
+  'Site owner: this database was set up with an earlier version of the guide. Don\'t run the Full Setup SQL again — it can\'t update existing tables. See "Database setup is out of date" in the project README.'
 const SETUP_TIME_ZONE_DETAIL = 'Site owner: choose your business time zone in the dashboard Settings.'
 
-function SetupNotice({ detail }: { detail: string }) {
+function SetupNotice({ title, detail }: { title: string; detail: string }) {
   return (
     <div className="rounded-xl border border-dashed border-coral-200 bg-coral-50 p-6 text-center">
-      <div className="text-sm font-medium text-ink-900">{"Online booking isn't set up yet."}</div>
+      <div className="text-sm font-medium text-ink-900">{title}</div>
       <div className="text-xs text-ink-600 mt-1">{detail}</div>
     </div>
   )
@@ -548,9 +559,12 @@ function StepDateTime({
         <span className="font-medium text-ink-800">{service.name}</span>.
       </p>
 
-      {timeZone === null && (
-        <SetupNotice detail={timeZoneMissing ? SETUP_SQL_DETAIL : SETUP_TIME_ZONE_DETAIL} />
-      )}
+      {timeZone === null &&
+        (timeZoneMissing ? (
+          <SetupNotice title={SETUP_UPDATE_TITLE} detail={SETUP_UPDATE_DETAIL} />
+        ) : (
+          <SetupNotice title={SETUP_FRESH_TITLE} detail={SETUP_TIME_ZONE_DETAIL} />
+        ))}
 
       {timeZone === undefined && (
         <div className="grid place-items-center py-16 text-sm text-ink-500">
@@ -588,7 +602,7 @@ function StepDateTime({
               </div>
             </div>
           ) : busyStatus === 'missing' ? (
-            <SetupNotice detail={SETUP_SQL_DETAIL} />
+            <SetupNotice title={SETUP_UPDATE_TITLE} detail={SETUP_UPDATE_DETAIL} />
           ) : busyStatus === 'error' ? (
             <LoadErrorNotice onRetry={onRetryBusy} />
           ) : busyStatus === 'loading' ? (
@@ -629,7 +643,7 @@ function StepDateTime({
       )}
 
       {error && (
-        <div className="mt-5 rounded-xl bg-coral-50 border border-coral-200 text-coral-500 text-sm px-4 py-3">
+        <div role="alert" className="mt-5 rounded-xl bg-coral-50 border border-coral-200 text-coral-500 text-sm px-4 py-3">
           {error}
         </div>
       )}
@@ -681,10 +695,11 @@ function StepDetails({
 
       <div className="grid sm:grid-cols-2 gap-4">
         <div className="sm:col-span-2">
-          <label className="label mb-1.5 inline-block">Full name</label>
+          <label htmlFor="booking-full-name" className="label mb-1.5 inline-block">Full name</label>
           <div className="relative">
             <User className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-ink-400" />
             <input
+              id="booking-full-name"
               className="input pl-10"
               placeholder="Jordan Patel"
               value={form.full_name}
@@ -694,10 +709,11 @@ function StepDetails({
           </div>
         </div>
         <div>
-          <label className="label mb-1.5 inline-block">Email</label>
+          <label htmlFor="booking-email" className="label mb-1.5 inline-block">Email</label>
           <div className="relative">
             <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-ink-400" />
             <input
+              id="booking-email"
               type="email"
               className="input pl-10"
               placeholder="you@example.com"
@@ -708,10 +724,11 @@ function StepDetails({
           </div>
         </div>
         <div>
-          <label className="label mb-1.5 inline-block">Phone</label>
+          <label htmlFor="booking-phone" className="label mb-1.5 inline-block">Phone</label>
           <div className="relative">
             <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-ink-400" />
             <input
+              id="booking-phone"
               type="tel"
               className="input pl-10"
               placeholder="(555) 123-4567"
@@ -722,12 +739,13 @@ function StepDetails({
           </div>
         </div>
         <div className="sm:col-span-2">
-          <label className="label mb-1.5 inline-block">
+          <label htmlFor="booking-notes" className="label mb-1.5 inline-block">
             Notes about your pet <span className="text-ink-400 normal-case tracking-normal">(optional)</span>
           </label>
           <div className="relative">
             <MessageSquare className="absolute left-3.5 top-3.5 h-4 w-4 text-ink-400" />
             <textarea
+              id="booking-notes"
               className="textarea pl-10 min-h-[110px]"
               placeholder="Breed, coat condition, sensitivities, preferred style…"
               value={form.notes}
@@ -738,7 +756,7 @@ function StepDetails({
       </div>
 
       {error && (
-        <div className="mt-5 rounded-xl bg-coral-50 border border-coral-200 text-coral-500 text-sm px-4 py-3">
+        <div role="alert" className="mt-5 rounded-xl bg-coral-50 border border-coral-200 text-coral-500 text-sm px-4 py-3">
           {error}
         </div>
       )}
@@ -756,7 +774,7 @@ function StepDetails({
             </>
           ) : (
             <>
-              Reserve appointment
+              Request appointment
               <ArrowRight className="h-4 w-4" />
             </>
           )}
@@ -782,7 +800,7 @@ function StepSuccess({
   onReset: () => void
 }) {
   return (
-    <div className="text-center max-w-xl mx-auto py-4">
+    <div role="status" className="text-center max-w-xl mx-auto py-4">
       <div className="mx-auto h-16 w-16 rounded-full bg-teal-50 grid place-items-center text-teal-700 mb-5">
         <CheckCircle2 className="h-9 w-9" />
       </div>
@@ -848,7 +866,7 @@ function SummaryCard({
           className="h-44 w-full object-cover"
         />
         <div className="p-6">
-          <div className="label mb-2">You're all set</div>
+          <div className="label mb-2">Request received</div>
           <div className="font-display text-xl text-ink-900 mb-2">
             See you soon!
           </div>

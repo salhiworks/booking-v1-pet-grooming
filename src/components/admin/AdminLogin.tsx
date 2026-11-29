@@ -52,10 +52,11 @@ export default function AdminLogin() {
 
           <form onSubmit={submit} className="space-y-4">
             <div>
-              <label className="label mb-1.5 inline-block">Email</label>
+              <label htmlFor="admin-email" className="label mb-1.5 inline-block">Email</label>
               <div className="relative">
                 <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-ink-400" />
                 <input
+                  id="admin-email"
                   className="input pl-10"
                   type="email"
                   autoComplete="email"
@@ -66,10 +67,11 @@ export default function AdminLogin() {
               </div>
             </div>
             <div>
-              <label className="label mb-1.5 inline-block">Password</label>
+              <label htmlFor="admin-password" className="label mb-1.5 inline-block">Password</label>
               <div className="relative">
                 <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-ink-400" />
                 <input
+                  id="admin-password"
                   className="input pl-10 pr-10"
                   type={showPw ? 'text' : 'password'}
                   autoComplete="current-password"
