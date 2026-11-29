@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useId, useState } from 'react'
 import { Check, Loader2 } from 'lucide-react'
 import { supabase } from '../../../lib/supabase'
 import type { BusinessSettings } from '../../../lib/types'
@@ -38,6 +38,7 @@ function readTzReminderDismissed(): boolean {
 }
 
 export default function AdminSettings() {
+  const uid = useId()
   const [form, setForm] = useState<FormState>(EMPTY)
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
@@ -153,12 +154,12 @@ export default function AdminSettings() {
       />
 
       {savedAt && (
-        <div className="mb-5 rounded-xl bg-teal-50 border border-teal-200 text-teal-800 text-sm px-4 py-3">
+        <div role="status" className="mb-5 rounded-xl bg-teal-50 border border-teal-200 text-teal-800 text-sm px-4 py-3">
           Settings updated.
         </div>
       )}
       {error && (
-        <div className="mb-5 rounded-xl bg-coral-50 border border-coral-200 text-coral-500 text-sm px-4 py-3">
+        <div role="alert" className="mb-5 rounded-xl bg-coral-50 border border-coral-200 text-coral-500 text-sm px-4 py-3">
           {error}
         </div>
       )}
@@ -180,8 +181,9 @@ export default function AdminSettings() {
             </p>
             <div className="grid sm:grid-cols-2 gap-4">
               <div className="sm:col-span-2">
-                <label className="label mb-1.5 inline-block">Business Name</label>
+                <label htmlFor={`${uid}-name`} className="label mb-1.5 inline-block">Business Name</label>
                 <input
+                  id={`${uid}-name`}
                   className="input"
                   value={form.business_name}
                   onChange={(e) => setForm({ ...form, business_name: e.target.value })}
@@ -190,8 +192,9 @@ export default function AdminSettings() {
                 />
               </div>
               <div>
-                <label className="label mb-1.5 inline-block">Business Email</label>
+                <label htmlFor={`${uid}-email`} className="label mb-1.5 inline-block">Business Email</label>
                 <input
+                  id={`${uid}-email`}
                   type="email"
                   className="input"
                   value={form.business_email}
@@ -200,8 +203,9 @@ export default function AdminSettings() {
                 />
               </div>
               <div>
-                <label className="label mb-1.5 inline-block">Business Phone</label>
+                <label htmlFor={`${uid}-phone`} className="label mb-1.5 inline-block">Business Phone</label>
                 <input
+                  id={`${uid}-phone`}
                   className="input"
                   value={form.business_phone}
                   onChange={(e) => setForm({ ...form, business_phone: e.target.value })}
@@ -209,8 +213,9 @@ export default function AdminSettings() {
                 />
               </div>
               <div className="sm:col-span-2">
-                <label className="label mb-1.5 inline-block">Business Address</label>
+                <label htmlFor={`${uid}-address`} className="label mb-1.5 inline-block">Business Address</label>
                 <input
+                  id={`${uid}-address`}
                   className="input"
                   value={form.business_address}
                   onChange={(e) => setForm({ ...form, business_address: e.target.value })}
@@ -227,8 +232,9 @@ export default function AdminSettings() {
             </p>
             <div className="space-y-4">
               <div>
-                <label className="label mb-1.5 inline-block">Slot Interval (min)</label>
+                <label htmlFor={`${uid}-slot`} className="label mb-1.5 inline-block">Slot Interval (min)</label>
                 <input
+                  id={`${uid}-slot`}
                   type="number"
                   className="input"
                   value={form.slot_interval_minutes}
@@ -247,8 +253,9 @@ export default function AdminSettings() {
                 </p>
               </div>
               <div>
-                <label className="label mb-1.5 inline-block">Booking Notice (hours)</label>
+                <label htmlFor={`${uid}-notice`} className="label mb-1.5 inline-block">Booking Notice (hours)</label>
                 <input
+                  id={`${uid}-notice`}
                   type="number"
                   className="input"
                   value={form.booking_notice_hours}
@@ -267,8 +274,9 @@ export default function AdminSettings() {
                 </p>
               </div>
               <div>
-                <label className="label mb-1.5 inline-block">Time Zone</label>
+                <label htmlFor={`${uid}-tz`} className="label mb-1.5 inline-block">Time Zone</label>
                 <select
+                  id={`${uid}-tz`}
                   className="input"
                   value={form.time_zone}
                   onChange={(e) => setForm({ ...form, time_zone: e.target.value })}

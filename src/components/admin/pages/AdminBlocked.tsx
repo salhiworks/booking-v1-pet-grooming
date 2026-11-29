@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useId, useState } from 'react'
 import { format, parseISO } from 'date-fns'
 import { CalendarOff, Loader2, Plus, Trash2 } from 'lucide-react'
 import { supabase } from '../../../lib/supabase'
@@ -6,6 +6,7 @@ import type { BlockedDate } from '../../../lib/types'
 import PageHeader from '../PageHeader'
 
 export default function AdminBlocked() {
+  const uid = useId()
   const [dates, setDates] = useState<BlockedDate[]>([])
   const [loading, setLoading] = useState(true)
   const [date, setDate] = useState('')
@@ -81,8 +82,9 @@ export default function AdminBlocked() {
           </p>
           <div className="space-y-3">
             <div>
-              <label className="label mb-1.5 inline-block">Date</label>
+              <label htmlFor={`${uid}-date`} className="label mb-1.5 inline-block">Date</label>
               <input
+                id={`${uid}-date`}
                 type="date"
                 className="input"
                 value={date}
@@ -91,8 +93,9 @@ export default function AdminBlocked() {
               />
             </div>
             <div>
-              <label className="label mb-1.5 inline-block">Reason</label>
+              <label htmlFor={`${uid}-reason`} className="label mb-1.5 inline-block">Reason</label>
               <input
+                id={`${uid}-reason`}
                 className="input"
                 placeholder="Optional note"
                 value={reason}

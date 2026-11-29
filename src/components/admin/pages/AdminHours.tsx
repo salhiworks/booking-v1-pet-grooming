@@ -165,6 +165,7 @@ export default function AdminHours() {
                 <div className="md:col-span-3">
                   <input
                     type="time"
+                    aria-label={`${WEEKDAY_LABELS[h.weekday]} opens`}
                     className="input"
                     value={h.start_time.slice(0, 5)}
                     disabled={!h.is_open}
@@ -176,6 +177,7 @@ export default function AdminHours() {
                 <div className="md:col-span-3">
                   <input
                     type="time"
+                    aria-label={`${WEEKDAY_LABELS[h.weekday]} closes`}
                     className="input"
                     value={h.end_time.slice(0, 5)}
                     disabled={!h.is_open}

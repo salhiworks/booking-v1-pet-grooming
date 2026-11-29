@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useId, useState } from 'react'
 import { Clock, DollarSign, Loader2, Pencil, Plus, X } from 'lucide-react'
 import { supabase } from '../../../lib/supabase'
 import type { Service } from '../../../lib/types'
@@ -245,6 +245,7 @@ function ServiceDrawer({
   saving: boolean
   error: string | null
 }) {
+  const uid = useId()
   return (
     <div className="fixed inset-0 z-50 flex justify-end">
       <div className="absolute inset-0 bg-ink-900/40 backdrop-blur-sm" onClick={onClose} />
@@ -271,8 +272,9 @@ function ServiceDrawer({
 
         <div className="p-6 space-y-4 flex-1">
           <div>
-            <label className="label mb-1.5 inline-block">Service name</label>
+            <label htmlFor={`${uid}-name`} className="label mb-1.5 inline-block">Service name</label>
             <input
+              id={`${uid}-name`}
               className="input"
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
@@ -281,8 +283,9 @@ function ServiceDrawer({
             />
           </div>
           <div>
-            <label className="label mb-1.5 inline-block">Description</label>
+            <label htmlFor={`${uid}-description`} className="label mb-1.5 inline-block">Description</label>
             <textarea
+              id={`${uid}-description`}
               className="textarea min-h-[110px]"
               value={form.description}
               onChange={(e) => setForm({ ...form, description: e.target.value })}
@@ -291,8 +294,9 @@ function ServiceDrawer({
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="label mb-1.5 inline-block">Duration (min)</label>
+              <label htmlFor={`${uid}-duration`} className="label mb-1.5 inline-block">Duration (min)</label>
               <input
+                id={`${uid}-duration`}
                 type="number"
                 className="input"
                 value={form.duration_minutes}
@@ -305,8 +309,9 @@ function ServiceDrawer({
               />
             </div>
             <div>
-              <label className="label mb-1.5 inline-block">Price (USD)</label>
+              <label htmlFor={`${uid}-price`} className="label mb-1.5 inline-block">Price (USD)</label>
               <input
+                id={`${uid}-price`}
                 type="number"
                 className="input"
                 value={form.price}
