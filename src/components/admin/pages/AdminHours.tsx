@@ -119,7 +119,7 @@ export default function AdminHours() {
         </div>
       )}
       {error && (
-        <div className="mb-5 rounded-xl bg-coral-50 border border-coral-200 text-coral-500 text-sm px-4 py-3">
+        <div className="mb-5 rounded-xl bg-coral-50 border border-coral-200 text-coral-600 text-sm px-4 py-3">
           {error}
         </div>
       )}

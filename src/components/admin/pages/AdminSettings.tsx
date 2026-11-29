@@ -159,7 +159,7 @@ export default function AdminSettings() {
         </div>
       )}
       {error && (
-        <div role="alert" className="mb-5 rounded-xl bg-coral-50 border border-coral-200 text-coral-500 text-sm px-4 py-3">
+        <div role="alert" className="mb-5 rounded-xl bg-coral-50 border border-coral-200 text-coral-600 text-sm px-4 py-3">
           {error}
         </div>
       )}

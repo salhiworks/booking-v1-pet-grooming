@@ -643,7 +643,7 @@ function StepDateTime({
       )}
 
       {error && (
-        <div role="alert" className="mt-5 rounded-xl bg-coral-50 border border-coral-200 text-coral-500 text-sm px-4 py-3">
+        <div role="alert" className="mt-5 rounded-xl bg-coral-50 border border-coral-200 text-coral-600 text-sm px-4 py-3">
           {error}
         </div>
       )}
@@ -756,7 +756,7 @@ function StepDetails({
       </div>
 
       {error && (
-        <div role="alert" className="mt-5 rounded-xl bg-coral-50 border border-coral-200 text-coral-500 text-sm px-4 py-3">
+        <div role="alert" className="mt-5 rounded-xl bg-coral-50 border border-coral-200 text-coral-600 text-sm px-4 py-3">
           {error}
         </div>
       )}
