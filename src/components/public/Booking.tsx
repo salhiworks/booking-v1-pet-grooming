@@ -690,7 +690,7 @@ function StepDetails({
       </div>
       <h3 className="font-display text-2xl mb-1">Your details</h3>
       <p className="text-sm text-ink-600 mb-6">
-        We'll send your confirmation to the email and phone below.
+        We'll use these to confirm your request.
       </p>
 
       <div className="grid sm:grid-cols-2 gap-4">
@@ -871,8 +871,8 @@ function SummaryCard({
             See you soon!
           </div>
           <p className="text-sm text-ink-600">
-            Watch your inbox for confirmation details. If you need to change
-            anything, just call the studio.
+            We'll be in touch to confirm. If you need to change anything,
+            just call the studio.
           </p>
         </div>
       </div>
