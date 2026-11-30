@@ -3,7 +3,7 @@ export const IMAGES = {
   heroPrimary:
     'https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=1600&q=80',
   heroSecondary:
-    'https://images.unsplash.com/photo-1601758174039-37189b3fc1d3?auto=format&fit=crop&w=1200&q=80',
+    'https://images.unsplash.com/photo-1591946614720-90a587da4a36?auto=format&fit=crop&w=1200&q=80',
   heroTertiary:
     'https://images.unsplash.com/photo-1611003228941-98852ba62227?auto=format&fit=crop&w=1200&q=80',
   about:
@@ -13,7 +13,7 @@ export const IMAGES = {
   studio:
     'https://images.unsplash.com/photo-1596492784531-6e6eb5ea9993?auto=format&fit=crop&w=1400&q=80',
   tools:
-    'https://images.unsplash.com/photo-1593538312308-d4c29d8dc7f0?auto=format&fit=crop&w=1200&q=80',
+    'https://images.unsplash.com/photo-1591946614720-90a587da4a36?auto=format&fit=crop&w=1200&q=80',
   bookingAccent:
     'https://images.unsplash.com/photo-1537151625747-768eb6cf92b2?auto=format&fit=crop&w=1000&q=80',
   footer:
@@ -37,7 +37,7 @@ export const SERVICE_IMAGE_HINTS: Array<{ match: RegExp; url: string }> = [
   },
   {
     match: /pupp|kitten|young/i,
-    url: 'https://images.unsplash.com/photo-1583511655802-41e0d0e3d6c2?auto=format&fit=crop&w=900&q=80'
+    url: 'https://images.unsplash.com/photo-1546238232-20216dec9f72?auto=format&fit=crop&w=900&q=80'
   },
   {
     match: /shed|deshed|coat|undercoat/i,
@@ -53,7 +53,7 @@ export const SERVICE_IMAGE_HINTS: Array<{ match: RegExp; url: string }> = [
   },
   {
     match: /spa|wellness|relax/i,
-    url: 'https://images.unsplash.com/photo-1559190394-d2c66e30ddc8?auto=format&fit=crop&w=900&q=80'
+    url: 'https://images.unsplash.com/photo-1601758003122-53c40e686a19?auto=format&fit=crop&w=900&q=80'
   }
 ]
 

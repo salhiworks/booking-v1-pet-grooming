@@ -104,7 +104,7 @@ export default function Hero({ studioName, address }: Props) {
                   <div className="overflow-hidden rounded-xl">
                     <img
                       src={IMAGES.heroSecondary}
-                      alt="Professional groomer brushing a dog's coat"
+                      alt="A freshly groomed golden retriever holding a toy"
                       className="h-32 w-full object-cover"
                     />
                   </div>
