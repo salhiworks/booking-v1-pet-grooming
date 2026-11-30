@@ -4,23 +4,23 @@ import { IMAGES } from '../../lib/images'
 const pillars = [
   {
     icon: HandHeart,
-    title: 'Calm, fear-free handling',
+    title: 'Calm, gentle handling',
     body: 'Every visit begins with a slow welcome — quiet music, soft towels, and groomers who let your pet settle before we begin.'
   },
   {
     icon: Leaf,
     title: 'Pet-safe, gentle products',
-    body: 'We use sulfate-free shampoos, conditioners, and finishing sprays — chosen specifically for your pet’s coat and skin.'
+    body: 'We use gentle shampoos, conditioners, and finishing sprays — chosen for your pet’s coat and skin.'
   },
   {
     icon: ShieldCheck,
-    title: 'Trained master groomers',
-    body: 'Our team holds advanced certifications and trains continuously in breed-specific styling, coat care, and safety.'
+    title: 'Breed-aware styling',
+    body: 'Tell us about your pet’s breed and coat when you book, so the groom is planned around them.'
   },
   {
     icon: Sparkles,
     title: 'A spotless studio',
-    body: 'Tools are sanitized between every pet. Surfaces are cleaned hourly. You can feel the difference the moment you walk in.'
+    body: 'Tools are sanitized between every pet, and the studio is kept clean and calm.'
   }
 ]
 
@@ -87,10 +87,9 @@ export default function About({ studioName }: AboutProps) {
               A quieter, kinder kind of grooming studio.
             </h2>
             <p className="mt-6 text-ink-600 leading-relaxed max-w-xl">
-              We built {studioName} after years of working in busy
-              high-volume shops. We wanted something different — appointments
-              with breathing room, groomers who actually know your pet, and a
-              space that feels good to walk into. No cages. No rushing. Just
+              We built {studioName} around appointments with breathing
+              room, groomers who get to know your pet, and a space that feels
+              good to walk into. No cages. No rushing. Just
               great care.
             </p>
 

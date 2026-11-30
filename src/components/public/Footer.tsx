@@ -83,7 +83,7 @@ export default function Footer({ settings, studioName }: Props) {
               </li>
               <li>
                 <a href="#stories" className="text-cream-100/85 hover:text-cream-50">
-                  Pet owner stories
+                  What to expect
                 </a>
               </li>
               <li>

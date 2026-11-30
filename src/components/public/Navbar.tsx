@@ -8,7 +8,7 @@ type Props = {
 const links = [
   { label: 'Services', href: '#services' },
   { label: 'Studio', href: '#about' },
-  { label: 'Reviews', href: '#stories' },
+  { label: 'What to expect', href: '#stories' },
   { label: 'Contact', href: '#footer' }
 ]
 

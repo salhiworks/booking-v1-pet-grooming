@@ -19,7 +19,7 @@ export default function Hero({ studioName, address }: Props) {
           <div className="lg:col-span-6 relative">
             <div className="chip mb-6">
               <Sparkles className="h-3.5 w-3.5" />
-              <span>Now booking spring sessions</span>
+              <span>Now taking online bookings</span>
             </div>
 
             <h1 className="font-display text-[44px] sm:text-5xl lg:text-[64px] leading-[1.04] text-balance text-ink-900">
@@ -47,21 +47,21 @@ export default function Hero({ studioName, address }: Props) {
             {/* Stats */}
             <div className="mt-12 grid grid-cols-3 gap-6 max-w-md">
               <div>
-                <div className="font-display text-3xl text-ink-900">12k+</div>
+                <div className="font-display text-3xl text-ink-900">Online</div>
                 <div className="text-xs uppercase tracking-wider text-ink-500 mt-1">
-                  Happy pets
+                  Booking
                 </div>
               </div>
               <div>
-                <div className="font-display text-3xl text-ink-900">15 yrs</div>
+                <div className="font-display text-3xl text-ink-900">Gentle</div>
                 <div className="text-xs uppercase tracking-wider text-ink-500 mt-1">
-                  Master groomers
+                  Handling
                 </div>
               </div>
               <div>
-                <div className="font-display text-3xl text-ink-900">4.9</div>
+                <div className="font-display text-3xl text-ink-900">Breed</div>
                 <div className="text-xs uppercase tracking-wider text-ink-500 mt-1">
-                  Avg. rating
+                  Specific styles
                 </div>
               </div>
             </div>
@@ -92,7 +92,7 @@ export default function Hero({ studioName, address }: Props) {
                       Gentle handling
                     </div>
                     <div className="text-sm font-medium text-ink-900">
-                      Calm, fear-free care
+                      Calm, gentle care
                     </div>
                   </div>
                 </div>
@@ -113,7 +113,7 @@ export default function Hero({ studioName, address }: Props) {
                       Breed-specific
                     </div>
                     <div className="text-sm font-medium text-ink-900">
-                      Styling experts
+                      Styling options
                     </div>
                   </div>
                 </div>
@@ -130,7 +130,7 @@ export default function Hero({ studioName, address }: Props) {
                       Studio quality
                     </div>
                     <div className="text-sm font-medium text-ink-900">
-                      Master groomers
+                      Careful grooming
                     </div>
                   </div>
                 </div>
