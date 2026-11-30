@@ -25,7 +25,7 @@ export const IMAGES = {
 export const SERVICE_IMAGE_HINTS: Array<{ match: RegExp; url: string }> = [
   {
     match: /full|premium|signature|complete/i,
-    url: 'https://images.unsplash.com/photo-1604881991720-f91add269bed?auto=format&fit=crop&w=900&q=80'
+    url: 'https://images.unsplash.com/photo-1719464454959-9cf304ef4774?auto=format&fit=crop&w=900&q=80'
   },
   {
     match: /bath|brush|wash|shampoo/i,
